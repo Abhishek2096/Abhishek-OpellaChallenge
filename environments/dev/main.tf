@@ -37,53 +37,53 @@ resource "azurerm_public_ip" "this" {
   tags = local.common_tags
 }
 
-resource "azurerm_network_interface" "this" {
-  name                = "nic-abhi-dev"
-  location            = azurerm_resource_group.this.location
-  resource_group_name = azurerm_resource_group.this.name
+# resource "azurerm_network_interface" "this" {
+#   name                = "nic-abhi-dev"
+#   location            = azurerm_resource_group.this.location
+#   resource_group_name = azurerm_resource_group.this.name
 
-  ip_configuration {
-    name                          = "internal"
-    subnet_id                     = module.vnet.subnet_id
-    private_ip_address_allocation = "Dynamic"
-    public_ip_address_id          = azurerm_public_ip.this.id
-  }
+#   ip_configuration {
+#     name                          = "internal"
+#     subnet_id                     = module.vnet.subnet_id
+#     private_ip_address_allocation = "Dynamic"
+#     public_ip_address_id          = azurerm_public_ip.this.id
+#   }
 
-  tags = local.common_tags
-}
+#   tags = local.common_tags
+# }
 
-resource "azurerm_linux_virtual_machine" "this" {
-  name                = "vm-abhi-dev"
-  resource_group_name = azurerm_resource_group.this.name
-  location            = azurerm_resource_group.this.location
-  size                = "Standard_B1s"
-  admin_username      = "azureuser"
+# resource "azurerm_linux_virtual_machine" "this" {
+#   name                = "vm-abhi-dev"
+#   resource_group_name = azurerm_resource_group.this.name
+#   location            = azurerm_resource_group.this.location
+#   size                = "Standard_B1s"
+#   admin_username      = "azureuser"
 
-  disable_password_authentication = true
+#   disable_password_authentication = true
 
-  network_interface_ids = [
-    azurerm_network_interface.this.id
-  ]
+#   network_interface_ids = [
+#     azurerm_network_interface.this.id
+#   ]
 
-  admin_ssh_key {
-    username   = "azureuser"
-    public_key = file("~/.ssh/id_rsa.pub")
-  }
+#   admin_ssh_key {
+#     username   = "azureuser"
+#     public_key = file("~/.ssh/id_rsa.pub")
+#   }
 
-  os_disk {
-    caching              = "ReadWrite"
-    storage_account_type = "Standard_LRS"
-  }
+#   os_disk {
+#     caching              = "ReadWrite"
+#     storage_account_type = "Standard_LRS"
+#   }
 
-  source_image_reference {
-    publisher = "Canonical"
-    offer     = "0001-com-ubuntu-server-jammy"
-    sku       = "22_04-lts"
-    version   = "latest"
-  }
+#   source_image_reference {
+#     publisher = "Canonical"
+#     offer     = "0001-com-ubuntu-server-jammy"
+#     sku       = "22_04-lts"
+#     version   = "latest"
+#   }
 
-  tags = local.common_tags
-}
+#   tags = local.common_tags
+# }
 
 resource "azurerm_storage_account" "this" {
   name                     = "stabhidev12345"
