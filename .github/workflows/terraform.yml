@@ -21,6 +21,13 @@ jobs:
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
 
+      - name: Debug Credentials
+        run: |
+         echo "Credentials length: ${#AZURE_CREDS}"
+         echo "First 10 chars: ${AZURE_CREDS:0:10}"
+        env:
+         AZURE_CREDS: ${{ secrets.AZURE_CREDENTIALS }}
+
       - name: Azure Login
         uses: azure/login@v2
         with:
